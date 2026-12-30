@@ -1,3 +1,4 @@
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -19,6 +20,7 @@ android {
         getByName("main") {
             manifest.srcFile("src/quick/AndroidManifest.xml")
             java.setSrcDirs(listOf("src/quick/java"))
+            res.setSrcDirs(listOf("src/quick/res"))
         }
     }
 

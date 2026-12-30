@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme with Vazirmatn support for outdoor readability -->
+    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color - high contrast for sunlight -->
+        <item name="colorPrimary">#1976D2</item>
+        <item name="colorPrimaryVariant">#1565C0</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">#FFC107</item>
+        <item name="colorSecondaryVariant">#FBC02D</item>
+        <item name="colorOnSecondary">#000000</item>
+
+        <!-- Background colors - optimized for outdoor -->
+        <item name="android:colorBackground">#F5F5F5</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#212121</item>
+
+        <!-- Status bar - dark for light theme, light for dark theme -->
+        <item name="android:statusBarColor">#1976D2</item>
+        <item name="android:navigationBarColor">#F5F5F5</item>
+
+        <!-- Material 3 adjustments for high contrast -->
+        <item name="colorSurfaceVariant">#E0E0E0</item>
+        <item name="colorOutline">#B0B0B0</item>
+
+        <!-- Dialog and popup backgrounds -->
+        <item name="android:windowBackground">#FFFFFF</item>
+    </style>
+
+    <!-- Dark theme for outdoor glare support - with higher contrast -->
+    <style name="AppTheme.Dark" parent="Theme.Material3.Dark">
+        <!-- Primary brand color - high contrast for dark environments -->
+        <item name="colorPrimary">#BB86FC</item>
+        <item name="colorPrimaryVariant">#A4C6E0</item>
+        <item name="colorOnPrimary">#000000</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">#03DAC6</item>
+        <item name="colorSecondaryVariant">#83A4D4</item>
+        <item name="colorOnSecondary">#000000</item>
+
+        <!-- Background colors - optimized for dark outdoor reading -->
+        <item name="android:colorBackground">#121212</item>
+        <item name="colorSurface">#121212</item>
+        <item name="colorOnSurface">#E0E0E0</item>
+
+        <!-- Status bar - light for dark theme -->
+        <item name="android:statusBarColor">#BB86FC</item>
+        <item name="android:navigationBarColor">#121212</item>
+
+        <!-- Material 3 adjustments for dark mode -->
+        <item name="colorSurfaceVariant">#1E1E1E</item>
+        <item name="colorOutline">#6E6E6E</item>
+    </style>
+
+    <!-- No Action Bar variant -->
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Custom button styles for fat-finger friendly interaction -->
+    <style name="Button.FatFinger" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!-- Card style with optimized elevation for readability -->
+    <style name="Card.Optimized" parent="Widget.Material3.Card">
+        <item name="cardElevation">2dp</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+</resources>

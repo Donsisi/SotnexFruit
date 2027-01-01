@@ -1,154 +1,145 @@
+package com.sotnex.fruit.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.sotnex.fruit.model.Fruit
+import com.sotnex.fruit.viewmodel.SaleViewModel
+
 @Composable
-fun SaleScreen() {
-    var quantity by remember { mutableStateOf(0.0) }
-    var unitPrice by remember { mutableStateOf(0L) }
-    var total by remember { mutableStateOf(0L) }
-    var selectedFruit by remember { mutableStateOf("سیب") }
+fun SaleScreen(padding: PaddingValues, viewModel: SaleViewModel) {
+    val fruits by viewModel.fruits.collectAsState()
+    val error by viewModel.lastError.collectAsState()
+    val saved by viewModel.lastSaved.collectAsState()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = "فروش روزانه", style = MaterialTheme.typography.h6) },
-                actions = {
-                    Button(onClick = {}) {
-                        Text(text = "انصراف")
-                    }
-                }
-            )
+    var expanded by remember { mutableStateOf(false) }
+    var selectedFruit by remember { mutableStateOf<Fruit?>(null) }
+    var availableStock by remember { mutableDoubleStateOf(0.0) }
+    var quantity by remember { mutableStateOf("") }
+    var unitPrice by remember { mutableStateOf("") }
+    var customerName by remember { mutableStateOf("") }
+    var note by remember { mutableStateOf("") }
+    var isCredit by remember { mutableStateOf(false) }
+
+    LaunchedEffect(fruits) {
+        if (selectedFruit == null && fruits.isNotEmpty()) selectedFruit = fruits.first()
+    }
+    LaunchedEffect(selectedFruit) {
+        selectedFruit?.let { availableStock = viewModel.stockFor(it.id) }
+    }
+    LaunchedEffect(saved) {
+        if (saved) {
+            quantity = ""; unitPrice = ""; note = ""
+            selectedFruit?.let { availableStock = viewModel.stockFor(it.id) }
+            viewModel.clearSavedFlag()
         }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(padding)
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp) {
-                // Selected fruit display
-                Text(
-                    text = "فروشی انتخاب شده: $selectedFruit",
-                    style = MaterialTheme.typography.h5,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+        Text("ثبت فروش جدید", style = MaterialTheme.typography.titleLarge)
 
-                // Fruit selection chips
-                ChipsSelection(
-                    options = listOf("سیب", "پرتقال", "موز", "هندوانه", "خربزه", "انگور"),
-                    selected = selectedFruit,
-                    onSelect = { selectedFruit = it }
-                )
-
-                // Quantity and price inputs
-                SaleInputFields(
-                    quantity = { quantity },
-                    unitPrice = { unitPrice },
-                    onQuantityChange = { q -> quantity = q; recalculate() },
-                    onPriceChange = { p -> unitPrice = p; recalculate() }
-                )
-
-                // Live total
-                TotalDisplay(total = total)
-
-                // Add button
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(
-                    onClick = { /* Add sale entry */ },
-                    style = ButtonStyle(
-                        backgroundColor = MaterialTheme.colors.success,
-                        contentPadding = PaddingValues(16.dp)
-                    )
-                ) {
-                    Text(
-                        text = "ثبت فروش",
-                        style = MaterialTheme.typography.button,
-                        color = MaterialTheme.colors.onSuccess
+        ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
+            OutlinedTextField(
+                value = selectedFruit?.let { "${it.emoji} ${it.name}" } ?: "انتخاب میوه",
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("میوه") },
+                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                modifier = Modifier.fillMaxWidth()
+            )
+            DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                fruits.forEach { fruit ->
+                    DropdownMenuItem(
+                        text = { Text("${fruit.emoji} ${fruit.name}") },
+                        onClick = { selectedFruit = fruit; expanded = false }
                     )
                 }
             }
-        )
-    }
-}
-
-@Composable
-fun ChipsSelection(
-    options: List<String>,
-    selected: String,
-    onSelect: (String) -> Unit
-) {
-    FlowLayout(
-        modifier = Modifier.padding(4.dp),
-        verticalArrangement = Arrangement.spaceEvenly,
-        horizontalArrangement = Arrangement.spaceEvenly
-    ) {
-        options.forEach { option ->
-            Chip(
-                selected = selected == option,
-                onSelected = { onSelect(option) },
-                modifier = Modifier.padding(2.dp),
-                label = { Text(text = option) }
-            )
         }
-    }
-}
 
-@Composable
-fun SaleInputFields(
-    quantity: MutableState<Double>,
-    unitPrice: MutableState<Long>,
-    onQuantityChange: (Double) -> Unit,
-    onPriceChange: (Long) -> Unit
-) {
-    Column(
-        modifier = Modifier.padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        // Quantity input
+        Text("موجودی فعلی: $availableStock کیلوگرم", style = MaterialTheme.typography.bodyMedium)
+
         OutlinedTextField(
-            value = quantity.toString(),
-            onValueChange = { onQuantityChange(it.toDoubleOrNull() ?: 0) },
-            label = { Text(text = "مقدار ( کیلوگرم)") },
+            value = quantity,
+            onValueChange = { quantity = it },
+            label = { Text("مقدار فروش (کیلوگرم)") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = unitPrice,
+            onValueChange = { unitPrice = it },
+            label = { Text("قیمت واحد (تومان)") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = customerName,
+            onValueChange = { customerName = it },
+            label = { Text("نام مشتری (اختیاری)") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = note,
+            onValueChange = { note = it },
+            label = { Text("یادداشت (اختیاری)") },
             modifier = Modifier.fillMaxWidth()
         )
 
-        // Unit price input
-        OutlinedTextField(
-            value = unitPrice.toString(),
-            onValueChange = { onPriceChange(it.toLongOrNull() ?: 0) },
-            label = { Text(text = "قیمت واحد ( تومان)") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-    }
-}
+        Row {
+            FilterChip(selected = !isCredit, onClick = { isCredit = false }, label = { Text("نقدی") })
+            Spacer(modifier = Modifier.width(8.dp))
+            FilterChip(selected = isCredit, onClick = { isCredit = true }, label = { Text("نسیه (بدهی مشتری)") })
+        }
 
-@Composable
-fun TotalDisplay(total: Long) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(8.dp),
-        elevation = 2.dp
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+
+        Button(
+            onClick = {
+                val fruitId = selectedFruit?.id ?: return@Button
+                val qty = quantity.toDoubleOrNull() ?: return@Button
+                val price = unitPrice.toDoubleOrNull() ?: return@Button
+                viewModel.addSale(fruitId, qty, price, isCredit, customerName, note)
+            },
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = "مجموع کل",
-                style = MaterialTheme.typography.body2,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = formatPrice(total),
-                style = MaterialTheme.typography.h4,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Text("ثبت فروش")
         }
     }
-}
-
-fun formatPrice(price: Long): String {
-    // Format with Persian digits and thousand separator
-    val formatted = price.toString().replace(".0", "")
-    // Add thousand separator
-    val parts = formatted.replace("،", "").split("")
-    // Simple formatting - in production use proper locale formatting
-    return formatted + " تومان"
 }

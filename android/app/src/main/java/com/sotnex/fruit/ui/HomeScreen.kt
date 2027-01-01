@@ -1,92 +1,54 @@
-@Composable
-fun HomeScreen() {
-    var scrollState rememberScrollState = rememberScrollState()
+package com.sotnex.fruit.ui
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = "میوه‌یار", style = MaterialTheme.typography.h6) },
-                navigationIcon = {
-                    IconButton(onClick = {}) {
-                        Icon(Icons.Default.Search, contentDescription = "جستجو")
-                    }
-                }
-            )
-        }
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sotnex.fruit.ui.theme.BrandGradient
+
+@Composable
+fun HomeScreen(padding: PaddingValues) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(padding)
+            .background(BrandGradient)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            state = scrollState
-        ) {
-            // Welcome section
-            Text(
-                text = "خوش آمدید",
-                style = MaterialTheme.typography.h5,
-                modifier = Modifier.padding(16.dp)
-            )
-
-            // Fruit grid section
-            Text(
-                text = "فروشگاه شما",
-                style = MaterialTheme.typography.h6,
-                modifier = Modifier.padding(8.dp, 16.dp)
-            )
-
-            // Fruit grid in a scrollable column
-            itemCount = 16 // number of fruit types
-            contentPadding = PaddingValues(8.dp)
-            verticalArrangement = Arrangement.spacedBy(8.dp) {
-                // Fruit grid items
-                FruitGridItem(fruitName = "سیب", emoji = "🍎", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "پرتقال", emoji = "🍊", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "موز", emoji = "🍌", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "هندوانه", emoji = "🥭", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "خربزه", emoji = "🍆", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "انگور", emoji = "🍇", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "هلو", emoji = "🍈", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "انار", emoji = "🍎", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "خیار", emoji = "🥒", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "گوجه", emoji = "🍇", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "سیب‌زمینی", emoji = "🥔", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "پیاز", emoji = "🧅", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "لیمو", emoji = "🍋", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "توت‌فرنگی", emoji = "🍓", onTap = { /* handle tap */ })
-                FruitGridItem(fruitName = "بابالو", emoji = "🍍", onTap = { /* handle tap */ })
-            }
-        }
-    }
-}
-
-@Composable
-fun FruitGridItem(
-    fruitName: String,
-    emoji: String,
-    onTap: () -> Unit
-) {
-    Button(
-        onClick = onTap,
-        modifier = Modifier.fillMaxWidth().padding(4.dp),
-        style = ButtonStyle(
-            shape = RoundedCornerShape(12.dp),
-            backgroundColor = MaterialTheme.colors.surface,
-            contentPadding = PaddingValues(12.dp)
+        Text(
+            text = "میوه‌یار",
+            color = Color.White,
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold
         )
-    ) {
+        Text(
+            text = "مدیریت خرید و فروش",
+            color = Color.White.copy(alpha = 0.9f),
+            fontSize = 16.sp,
+            modifier = Modifier.padding(top = 8.dp)
+        )
         Column(
-            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Deliberately small/subtle per spec: "اعتبار سازنده بسیار کوچک و ظریف"
             Text(
-                text = emoji,
-                style = MaterialTheme.typography.displayLarge,
-                modifier = Modifier.padding(bottom = 4.dp)
-            )
-            Text(
-                text = fruitName,
-                style = MaterialTheme.typography.body1,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
+                text = "سازنده برنامه : سیاوش ستوده نیا",
+                color = Color.White.copy(alpha = 0.55f),
+                fontSize = 10.sp
             )
         }
     }

@@ -1,135 +1,44 @@
-@Composable
-fun ProfileScreen() {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = "پروفایل", style = MaterialTheme.typography.h6) },
-                actions = {
-                    Button(onClick = {}) {
-                        Text(text = "بستن")
-                    }
-                }
-            )
-        }
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp) {
-                // User info card
-                UserInfoCard()
+package com.sotnex.fruit.ui
 
-                // App info section
-                Text(
-                    text = "درباره اپلیکیشن",
-                    style = MaterialTheme.typography.h5,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-
-                // App info items
-                AppInfoItem(
-                    icon = Icons.Default.Info,
-                    label = "نسخه اپلیکیشن",
-                    value = "۱.۰.۰"
-                )
-                AppInfoItem(
-                    icon = Icons.Default.Privacy,
-                    label = "سیاست حریم خصوصی",
-                    value = ""
-                )
-                AppInfoItem(
-                    icon = Icons.Default.Settings,
-                    label = "تنظیمات",
-                    value = ""
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Log out button
-                Button(
-                    onClick = { /* Handle logout */ },
-                    style = ButtonStyle(
-                        backgroundColor = MaterialTheme.colors.error,
-                        contentPadding = PaddingValues(16.dp)
-                    )
-                ) {
-                    Text(
-                        text = "خروج از حساب",
-                        style = MaterialTheme.typography.button,
-                        color = MaterialTheme.colors.onError
-                    )
-                }
-            }
-        )
-    }
-}
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.sotnex.fruit.BuildConfig
 
 @Composable
-fun UserInfoCard() {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(4.dp),
-        elevation = 2.dp
+fun ProfileScreen(padding: PaddingValues) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                icon = Icons.Default.Person,
-                contentDescription = "کاربر",
-                tint = MaterialTheme.colorScheme.primary,
-                width = 64.dp,
-                height = 64.dp
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "میوه‌فروش",
-                style = MaterialTheme.typography.h5,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "فروشگر میوه درboden",
-                style = MaterialTheme.typography.body1,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-    }
-}
+        Text("پروفایل و تنظیمات", style = MaterialTheme.typography.titleLarge)
 
-@Composable
-fun AppInfoItem(
-    icon: IconAxis,
-    label: String,
-    value: String
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Icon(
-            painter = painterResource(id = icon),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface,
-            width = 24.dp,
-            height = 24.dp
-        )
-        Spacer(modifier = Modifier.width(8.dp))
-        Column(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(text = label, style = MaterialTheme.typography.body2)
-            if (!value.isEmpty()) {
-                Text(text = value, style = MaterialTheme.typography.body1)
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("میوه‌یار", style = MaterialTheme.typography.titleLarge)
+                Text("مدیریت خرید و فروش")
+                Text("نسخه ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
             }
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        Icon(
-            painter = painterResource(id = Icons.Default.ArrowForward),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            width = 16.dp,
-            height = 16.dp
+
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("ذخیره‌سازی: کاملاً آفلاین (Room / SQLite) — بدون نیاز به اینترنت")
+            }
+        }
+
+        Text(
+            "سازنده برنامه : سیاوش ستوده نیا",
+            style = MaterialTheme.typography.labelSmall
         )
     }
 }
